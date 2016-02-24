@@ -2,7 +2,7 @@ Still a work in progress.  Needs more added.  Probably needs some culled, too.
 
 I'm not really sure how much of this should be in the "minimum" viable product - I want all of this functionality, but am not sure where to draw the line for what is "minimum".
 
-I have PHP code that handles a lot of this functionality already, so a lot of it will be able to be ported instead of written from scratch.
+I have PHP code that handles a lot of this functionality already, so a lot of it will be able to be ported instead of written from scratch.  Also, many parts of this functionality has already been through one or more iterations, since I've built the same functionality in other languages and frameworks.
 
 * Special Functionality
 ** Inscription
