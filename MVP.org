@@ -27,8 +27,8 @@ easily find all links to Product 363. These should be filterable - for example,
 we might want to find all Tools that mention Product 363.
 ** Folders
 - Every row in every database is associated with a Folder.
-- Folders are in a heirarchy (mptt?)
-- The database table has a folder above its rows in the Folder heirarchy.
+- Folders are in a hierarchy (mptt?)
+- The database table has a folder above its rows in the Folder hierarchy.
 - Like a directory, a folder has a name and directory contents.
 - Each Folder has an Inscription, which gives it a powerful way to communicate its contents (and more).
 - Custom filters may be defined for Folders.
@@ -70,11 +70,32 @@ https://github.com/django-money/django-money
 * Database Tables
 ** Projects
 *** Project   __TABLE__
+- A project is a defined outcome to be achieved.
+  - It is an objective.
+- Projects are hierarchical - some projects have sub-projects.
+- Projects and tasks are very similar.
+  - both can have:
+    - status
+      - maybe, deferred, ready, started, waiting, delegated, done, canceled
+    - due datetime
+    - scheduled datetime
+    - priority
+      - A=high, B=medium, C=low (should be easy to customize)
+    - Person as AssignedTo
+- Sometimes Tasks will grow into Projects, and sometimes Projects will shrink into Tasks.
+  - It should be easy to convert a Project into a Task and vice-versa.
 **** Fields
-**** Relationships
-***** has many Task
+***** status
+***** due datetime
+***** completed datetime
 
+**** Relationships
+***** has one Project as Parent
+***** has many Task
+***** has one Person as AssignedTo
 *** Task   __TABLE__
+- Tasks are concrete steps to achieve the objective.
+- A task must be doable.
 **** Fields
 ***** status
 ***** datetime completed
@@ -95,6 +116,8 @@ calculated from TaskWork - not stored in this table
 **** Relationships
 ***** belongs to Project
 ***** has many TaskWork
+***** has many PrerequisiteTasks
+***** has many PrerequisiteProjects
 *** TaskWork   __TABLE__
 **** Fields
 ***** name
@@ -103,7 +126,14 @@ calculated from TaskWork - not stored in this table
 ***** end time
 **** Relationships
 ***** belongs to Task
-** Things
+*** Recipe
+Whereas a Project is a concrete set of specific actions, a Recipe is more of a
+template for a project.
+- It should be fairly easy to use a Recipe as a template for a Project.
+- It should be fairly easy to derive a Recipe from a Project.
+*** RecipeStep
+Whereas a Project has Tasks, a Recipe has Steps.
+** Things (physical objects)
 *** Thing   __TABLE__
 - Things are actual objects in the physical world.
 - They have measurements, like height, width, diameter, etc.
@@ -124,6 +154,35 @@ calculated from TaskWork - not stored in this table
 **** Fields
 **** Relationships
 ***** has many Manufacturer
+** Creation
+Creation is an inter-mixing of actions and the things they produce
+*** Instructions(Recipe)
+*** Creation(Project)   __TABLE__
+**** Fields
+**** Relationships
+***** has many Thing as Product
+*** CreationStep(Task)   __TABLE__
+**** Fields
+**** Relationships
+***** has one Transaction
+The giving of a thing, some time, and the creative forces at my disposal
+(thought, training, intuition, etc.) to gain another thing may be thought of as
+a transaction.
+- On the opposite end of this transaction from myself is . . . ?
+- This sort of transaction is where righteous wealth should be built.
+***** has many Person as Contributors
+Maybe the person should not be related here, but just referenced through the Transaction?
+***** has many Person as Artist
+Even if a hundred people helped make a Tool album, Tool is the Artist.
+But, then, there are collaborations between bands, so there should be many Artists.
+***** has many Component
+- Components are destroyed in the process of creation.
+- Components may be either entirely destroyed or partially.
+  - For example, using some tape does not destroy the whole role, but it does take some of it.
+***** has many Material
+***** has many Technique
+***** has many Thing as
+*** CreationStepWork(TaskWork)   __TABLE__
 *** Material(Thing)   __TABLE__
 - This is a material of manufacture.
 - Unlike Components, Materials cannot be easily removed from the Product.
@@ -152,39 +211,10 @@ Should this even exist, or should it be subcategory "Thing/Component/..."
 **** Fields
 **** Relationships
 has many Component
-** Creation
-Creation is an inter-mixing of actions and the things they produce - of Projects and Products.
-*** Creation(Project)   __TABLE__
-**** Fields
-**** Relationships
-***** has many Thing as ThingCreated
-*** CreationStep(Task)   __TABLE__
-**** Fields
-**** Relationships
-***** has one Transaction
-The giving of a thing, some time, and the creative forces at my disposal
-(thought, training, intuition, etc.) to gain another thing may be thought of as
-a transaction.
-- On the opposite end of this transaction from myself is . . . ?
-- This sort of transaction is where righteous wealth should be built.
-***** has many Person as Contributors
-Maybe the person should not be related here, but just referenced through the Transaction?
-***** has many Person as Artist
-Even if a hundred people helped make a Tool album, Tool is the Artist.
-But, then, there are collaborations between bands, so there should be many Artists.
-***** has many Component
-- Components are destroyed in the process of creation.
-- Components may be either entirely destroyed or partially.
-  - For example, using some tape does not destroy the whole role, but it does take some of it.
-***** has many Material
-***** has one Technique
-***** has many Thing as Outcome
-*** CreationStepWork(TaskWork)   __TABLE__
 *** Technique   __TABLE__
 **** Fields
 **** Relationships
 ***** has many CreationStep
-*** Product(Thing)   __TABLE__
 *** Manufacturer   __TABLE__
 **** Fields
 **** Relationships
