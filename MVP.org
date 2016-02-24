@@ -439,3 +439,4 @@ status (could be expired)
 - Not sure how to handle payments.
 - Would like to have payment processors interchangeable and be able to use muliple
   - Could be Square, PayPal, cash, check, Stripe, etc.
+
