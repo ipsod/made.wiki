@@ -4,6 +4,8 @@ I'm not really sure how much of this should be in the "minimum" viable product -
 
 I have PHP code that handles a lot of this functionality already, so a lot of it will be able to be ported instead of written from scratch.  Also, many parts of this functionality has already been through one or more iterations, since I've built the same functionality in other languages and frameworks.
 
+One problem in particular is that, while everything is kind of separated into its own group of concerns, there are little leaks between different sections that I don't see any way to cure.  Bills are a type of Transaction, and Transactions are a part of a Creation, and ShopItems are Things, and Photographs are Images of Objects, etc.
+
 * Special Functionality
 ** Inscription
 - A special wiki-type text field that allows other tables and rows to be referred to.
