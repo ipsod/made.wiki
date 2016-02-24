@@ -83,7 +83,8 @@ https://github.com/django-money/django-money
       - A=high, B=medium, C=low (should be easy to customize)
     - Person as AssignedTo
 - Sometimes Tasks will grow into Projects, and sometimes Projects will shrink into Tasks.
-  - It should be easy to convert a Project into a Task and vice-versa.
+  - +It should be easy to convert a Project into a Task and vice-versa.+
+    - /Tasks and Projects are different enough that this could get complex, and should be done later./
     - Tasks cannot have sub-projects or sub-tasks, so there should be a check when converting
 **** Fields
 ***** status
@@ -96,7 +97,7 @@ https://github.com/django-money/django-money
 ***** has one Person as AssignedTo
 *** Task   __TABLE__
 - Tasks are concrete steps to achieve the objective of the Project.
-- A task must be doable, as in the Getting Things Done system.
+- A task must be doable, like in the Getting Things Done system.
 - Tasks should be sortable.
 **** Fields
 ***** status
