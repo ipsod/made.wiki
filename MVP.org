@@ -335,6 +335,8 @@ A special type of Person that actually is a person
 *I want to develop everything else before this, but I want everything else to be
 developed with the consideration that this will someday exist.*
 
+I don't expect this to be terribly hard to develop, as I've already got it built in PHP.
+
 - Most online stores are set up more to deal with categories of things than specific things.
   That is to say, they are not selling the exact physical object in the
   photograph, but one just like it.
