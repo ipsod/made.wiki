@@ -214,6 +214,8 @@ Using legal definition of person - can be corporation
 ** CameraLens
 ** LightBulb
 Used to define a specific type of light bulb - useful for remembering stuff about photography and videography.
+** Corporation
+A special type of person that has no soul.
 ** Human
 A special type of Person that actually is a person
 ** Client
@@ -222,7 +224,8 @@ Might be accessing the web, or might be calling in an order.
 A client is anyone that receives a bill.
 *** Relationships
 **** has one Person as IsPerson
-**** has many Bill
+**** has many Bill as Bills
+**** has many Bill as WishLists
 **** has one Bill as Cart
 ** Transaction
 *** Fields
