@@ -5,8 +5,6 @@ I'm not really sure how much of this should be in the "minimum" viable product -
 I have PHP code that handles a lot of this functionality already, so a lot of it will be able to be ported instead of written from scratch.
 
 * Special Functionality
-** Images
-- Images
 ** Inscription
 - A special wiki-type text field that allows other tables and rows to be referred to.
   - For example, it might include [Thing 363][main_image], or [Thing 363][url].
