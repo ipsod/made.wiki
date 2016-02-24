@@ -43,17 +43,17 @@ we might want to find all Tools that mention Product 363.
 - A Guage may access any data available to the folder it is embedded in.
 - Guages use the same markup as Inscriptions.
 - Guages may be embedded in FolderTemplates and Inscriptions.
-* Special fields
-** Measurement
-https://github.com/coddingtonbear/django-measurement
-** Money
-https://github.com/django-money/django-money
-* Dashboards
+** Dashboards
 - The purpose of Dashboards is to combine Guages into a meaningful set.
 - Dashboards are only conceptually different than Guages - there is no difference in implementation.
 - Dashboards may contain other Dashboards.
 - Guages may contain Dashboards, but that would be bad practice.
   - I only mention that it's possible to reiterate that Guages and Dashboards are the same.
+* Special fields
+** Measurement
+https://github.com/coddingtonbear/django-measurement
+** Money
+https://github.com/django-money/django-money
 * Database Rows
 ** Thing
 *** Fields
