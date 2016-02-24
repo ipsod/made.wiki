@@ -8,10 +8,7 @@ I have PHP code that handles a lot of this functionality already, so a lot of it
 ** Inscription
 - A special wiki-type text field that allows other tables and rows to be referred to.
   - For example, it might include [Thing 363][main_image], or [Thing 363][url].
-- It is unclear whether Inscriptions should have special syntax, or just use HTML.
-  - Since everything in the system has a URI, components can simply be referred to by that.
-  - No, wait, everything doesn't have a URI - maybe it should?
-    - or, at least the most commonly referred things should?
+- Basic implementation is HTML with some variables for retrieving data.
 ** Folders
 - Every row in every database is associated with a Folder.
 - Folders are in a heirarchy (mptt?)
