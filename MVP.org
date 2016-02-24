@@ -41,13 +41,13 @@ we might want to find all Tools that mention Product 363.
   - If a folder exists, and then a database row is later created that uses its namespace
     - the user will be asked what to do, with the default action being a merge, and the first option being to rename the folder
 ** +FolderTemplate+
-- For now, might not need to be anything beyond Django's views.
+- /For now, might not need to be anything beyond Django's views./
 
 - Custom Templates may be provided for any Folder's subfolders.
 - Templates provide a custom way to lay out content.
 - Templates may be applied to individual folders.
 ** +Guage+
-- For now, might not need to be anything beyond Django's views.
+- /For now, might not need to be anything beyond Django's views./
 
 - Guages are ways to display a single unit of data.
   - This is more a guideline than a rule.
@@ -55,7 +55,7 @@ we might want to find all Tools that mention Product 363.
 - Guages use the same markup as Inscriptions.
 - Guages may be embedded in FolderTemplates and Inscriptions.
 ** +Dashboards+
-- For now, might not need to be anything beyond Django's views.
+- /For now, might not need to be anything beyond Django's views./
 
 - The purpose of Dashboards is to combine Guages into a meaningful set.
 - Dashboards are only conceptually different than Guages - there is no difference in implementation.
