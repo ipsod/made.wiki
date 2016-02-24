@@ -73,7 +73,7 @@ The most recent time estimate.
 - calculated using most recent time estimate minus time spent
 - if it is updated, a new time estimate is made by adding it to time spent
 ***** time spent
-calculated from Tasks - not stored in DB
+calculated from TaskWork - not stored in this table
 **** Relationships
 ***** belongs to Project
 ***** has many TaskWork
