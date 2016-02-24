@@ -1,4 +1,5 @@
-Still a work in progress.  Needs more added.  Probably needs some culled, too.
+* Introduction
+This is still a work in progress.  It needs more added, and probably needs some culled, too.
 
 I'm not really sure how much of this should be in the "minimum" viable product - I want all of this functionality, but am not sure where to draw the line for what is "minimum".
 
