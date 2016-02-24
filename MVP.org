@@ -4,7 +4,7 @@ culled, too.
 
 I'm not really sure how much of this should be in the "minimum" viable product -
 I want all of this functionality, but am not sure where to draw the line for
-what is "minimum".  Maybe I need to cut it way back?
+what is "minimum". Maybe I need to cut it way back?
 
 I have PHP code that handles a lot of this functionality already, so a lot of it
 will be able to be ported instead of written from scratch. Also, many parts of
@@ -21,6 +21,10 @@ Things, and Photographs are Images of Objects, etc.
 - A special wiki-type text field that allows other tables and rows to be referred to.
   - For example, it might include [Thing 363][main_image], or [Thing 363][url].
 - Basic implementation is HTML with some variables for retrieving data.
+** Backlinks
+Backlinks are pulled from Inscriptions and stored in a database. Thus, we can
+easily find all links to Product 363. These should be filterable - for example,
+we might want to find all Tools that mention Product 363.
 ** Folders
 - Every row in every database is associated with a Folder.
 - Folders are in a heirarchy (mptt?)
@@ -36,21 +40,23 @@ Things, and Photographs are Images of Objects, etc.
 - Folders do not have to be associated with any database row or table at all.
   - If a folder exists, and then a database row is later created that uses its namespace
     - the user will be asked what to do, with the default action being a merge, and the first option being to rename the folder
-** FolderTemplate
+** +FolderTemplate+
+- For now, might not need to be anything beyond Django's views.
+
 - Custom Templates may be provided for any Folder's subfolders.
 - Templates provide a custom way to lay out content.
 - Templates may be applied to individual folders.
-** Backlinks
-Backlinks are pulled from descriptions and stored in a database. Thus, we can
-easily find all links to Product 363. These should be filterable - for example,
-we might want to find all Tools that mention Product 363.
-** Guage
+** +Guage+
+- For now, might not need to be anything beyond Django's views.
+
 - Guages are ways to display a single unit of data.
   - This is more a guideline than a rule.
 - A Guage may access any data available to the folder it is embedded in.
 - Guages use the same markup as Inscriptions.
 - Guages may be embedded in FolderTemplates and Inscriptions.
-** Dashboards
+** +Dashboards+
+- For now, might not need to be anything beyond Django's views.
+
 - The purpose of Dashboards is to combine Guages into a meaningful set.
 - Dashboards are only conceptually different than Guages - there is no difference in implementation.
 - Dashboards may contain other Dashboards.
