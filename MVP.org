@@ -50,34 +50,194 @@ https://github.com/coddingtonbear/django-measurement
 ** Money
 https://github.com/django-money/django-money
 * Database Tables
-** Thing
-*** Fields
-*** Relationships
-**** Things as Parts
-The inverse of Conglomerate
-**** Thing as Conglomerate
-The inverse of Parts
-** ThingCategory
-*** Fields
-*** Relationships
-**** has many Manufacturer
-** Photograph
-*** Fields
-**** lighting
-**** image
-**** title
-**** description
-*** Relationships
-**** belongs to Location
-**** belongs to Camera
-**** belongs to Lens
-**** belongs to PhotoShoot
-**** has many Light
-**** has many Thing
+** Projects
+*** Project
+**** Fields
+**** Relationships
+***** has many Task
+
+*** Task
+**** Fields
+***** status
+***** datetime completed
+***** datetime due
+***** date scheduled
+***** time scheduled
+date scheduled must be set for time scheduled to be set
+***** time estimates
+- A list of time estimates - first is first, last is most recent.
+- Always refers to the total amount of time to complete the task - not just time remaining.
+***** time estimate
+The most recent time estimate.
+***** time remaining
+- calculated using most recent time estimate minus time spent
+- if it is updated, a new time estimate is made by adding it to time spent
+***** time spent
+calculated from Tasks - not stored in DB
+**** Relationships
+***** belongs to Project
+***** has many TaskWork
+*** TaskWork
+**** Fields
+***** name
+***** description
+***** begin time
+***** end time
+**** Relationships
+***** belongs to Task
+** Things
+*** Thing
+- Things are actual objects in the physical world.
+- They have measurements, like height, width, diameter, etc.
+  - Spinning tops have a "spin time," which is a measurement of the duration they can spin.
+- Monetary value is not really inherent to a thing, but is a function of society, so monetary value will not be assigned to Things.
+**** Fields
+**** Relationships
+***** has many Things as Parts
+- A thing might be made of many other things.
+- Parts should be easily removable
+  - paint is not a part, but a material.
+  - a bolt is a part
+- Parts should only be defined if it seems useful to do so.
+***** has one Thing as Conglomerate
+- If this Thing is a bolt in a larger machine
+  - then this Thing is a Part and the machine is the Conglomerate.
+*** ThingCategory
+**** Fields
+**** Relationships
+***** has many Manufacturer
+*** Material(Thing)
+- This is a material of manufacture.
+- Unlike Components, Materials cannot be easily removed from the Product.
+- This does not refer to a category of Materials, but a specific instance.
+  - For example, not "a banana," but "this banana".
+**** Fields
+**** Relationships
+***** Manufacturer
+***** belongs to Transaction as Acquisition
+Transaction it was acquired in
+*** MaterialCategory
+Should this even exist, or should it be subcategory "Thing/Material/..."
+**** Fields
+**** Relationships
+*** Component(Thing)
+Unlike Materials, Components are easily removed from the things they become
+**** Fields
+**** Relationships
+***** IsProduct
+- Often, components are not bought but made.
+- Since a Thing may be both a Product and a Component, what is the proper way to represent this in the database?
+***** UsedInProduct
+- A Thing is not a Component unless and until it is used in a Product.
+*** ComponentCategory
+Should this even exist, or should it be subcategory "Thing/Component/..."
+**** Fields
+**** Relationships
+has many Component
+** Creation
+Creation is an inter-mixing of actions and the things they produce - of Projects and Products.
+*** Creation(Project)
+**** Fields
+**** Relationships
+***** has many Thing as ThingCreated
+*** CreationStep(Task)
+**** Fields
+**** Relationships
+***** has one Transaction
+The giving of a thing, some time, and the creative forces at my disposal
+(thought, training, intuition, etc.) to gain another thing may be thought of as
+a transaction.
+- On the opposite end of this transaction from myself is . . . ?
+- This sort of transaction is where righteous wealth should be built.
+***** has many Person as Contributors
+Maybe the person should not be related here, but just referenced through the Transaction?
+***** has many Person as Artist
+Even if a hundred people helped make a Tool album, Tool is the Artist.
+But, then, there are collaborations between bands, so there should be many Artists.
+***** has many Component
+- Components are destroyed in the process of creation.
+- Components may be either entirely destroyed or partially.
+  - For example, using some tape does not destroy the whole role, but it does take some of it.
+***** has many Material
+***** has one Technique
+***** has many Thing as Outcome
+*** CreationStepWork(TaskWork)
+*** Technique
+**** Fields
+**** Relationships
+***** has many CreationStep
+*** Product(Thing)
+*** Manufacturer
+**** Fields
+**** Relationships
+***** has many ThingType as TypesOfThingsMade
+***** belongs to Person as IsPerson
+*** Distributor
+**** Fields
+**** Relationships
+*** Transaction
+- Transactions are very generalized in this system.
+- The process of making a sale is a transaction of goods for money.
+  - The two parties of this transaction are easy to define.
+- The process of making a marble is a transaction of materials, components, time, skill, etc. for a marble.
+  - The first party of this transaction, the artist, is easy to define, but the second party is mysterious.
+**** Fields
+***** status
+***** date_completed
+**** Relationships
+***** has many TransactionEntry
+*** TransactionEntry
+**** Fields
+***** date
+***** gives
+***** receives
+**** Relationships
+***** belongs to Person
+***** belongs to Transaction
+***** has many Parcel
+** Images
+I'm not sure that I'll have to do anything special with images - they may be handled perfectly by sorl-thumbnail.
+** Photographs
+- Photographs are a specific type of images that are a capture of the real-world.
+- Photographs can have additional data that images typically don't, like:
+  - location the photograph was taken
+  - datetime the photograph was taken
+  - people, places, or things captured in the photograph
+  - information used to scale an object in the photograph to proportion.
+    - a line on that photo that defines two points in the photograph
+    - and a measurement that gives the distance between those two points
+  - information about the lighting set-up, photography equipment (and its settings), etc. used in capturing the photo
+*** Photograph
+**** Fields
+***** lighting
+***** image
+***** title
+***** description
+**** Relationships
+***** belongs to Location
+***** belongs to Camera
+***** belongs to Lens
+***** belongs to PhotoShoot
+***** has many Light
+***** has many Thing
 Things can be in photographs
-**** has many Person
+***** has many Person
 Persons can be in photographs (but really, maybe just humans and places?)
-** PhotoShoot
+*** ThingPhotographScale
+- Used to create photographs that are scaled to proportion
+  - used to make, for example:
+    - a gallery of things accurately proportioned to each other
+    - an image of the thing next to a quarter for scale
+**** Fields
+***** x1
+***** y1
+***** x2
+***** y2
+***** distance (Measurement field)
+**** Relationships
+***** Thing
+***** Photograph
+*** PhotoShoot
 Since many photographs are part of the same PhotoShoot, they have the same
 lighting set-up, camera set-up, etc., and instead of defining that stuff for
 each photo individually, it can just be defined for the shoot.
@@ -86,199 +246,116 @@ I'd like to have the ability to start a new PhotoShoot as a copy of an old one,
 since I usually don't change much between each shoot. This should actually be
 default or at least very quick to do.
 
-** ThingPhotographScale
-- Used to create photographs that are scaled to proportion
-  - used to make, for example:
-    - a gallery of things accurately proportioned to each other
-    - an image of the thing next to a quarter for scale
-*** Fields
-**** x1
-**** y1
-**** x2
-**** y2
-**** distance (Measurement field)
-*** Relationships
-**** Thing
-**** Photograph
-** Project
-*** Fields
-*** Relationships
-**** has many Task
-
-** Task
-*** Fields
-**** status
-**** datetime completed
-**** datetime due
-**** date scheduled
-**** time scheduled
-date scheduled must be set for time scheduled to be set
-**** time estimates
-- A list of time estimates - first is first, last is most recent.
-- Always refers to the total amount of time to complete the task - not just time remaining.
-**** time estimate
-The most recent time estimate.
-**** time remaining
-- calculated using most recent time estimate minus time spent
-- if it is updated, a new time estimate is made by adding it to time spent
-**** time spent
-calculated from Tasks - not stored in DB
-*** Relationships
-**** belongs to Project
-**** has many TaskWork
-** TaskWork
-*** Fields
-**** name
-**** description
-**** begin time
-**** end time
-*** Relationships
-**** belongs to Task
-** Creation(Project)
-*** Fields
-*** Relationships
-**** has many Thing as ThingCreated
-** CreationStep(Task)
-*** Fields
-*** Relationships
-**** has one Transaction
-The giving of a thing, some time, and the creative forces at my disposal
-(thought, training, intuition, etc.) to gain another thing may be thought of as
-a transaction.
-- On the opposite end of this transaction from myself is . . . ?
-- This sort of transaction is where righteous wealth should be built.
-**** has many Person as Contributors
-Maybe the person should not be related here, but just referenced through the Transaction?
-**** has many Person as Artist
-Even if a hundred people helped make a Tool album, Tool is the Artist.
-But, then, there are collaborations between bands, so there should be many Artists.
-**** has many Component
-- Components are destroyed in the process of creation.
-- Components may be either entirely destroyed or partially.
-  - For example, using some tape does not destroy the whole role, but it does take some of it.
-**** has many Material
-**** has one Technique
-**** has many Thing as Outcome
-** CreationStepWork(TaskWork)
-** Component(Thing)
-Unlike Materials, Components are easily removed from the things they become
-*** Fields
-*** Relationships
-**** IsProduct
-- Often, components are not bought but made.
-- Since a Thing may be both a Product and a Component, what is the proper way to represent this in the database?
-**** UsedInProduct
-- A Thing is not a Component unless and until it is used in a Product.
-** ComponentCategory
-Should this even exist, or should it be subcategory "Thing/Component/..."
-*** Fields
-*** Relationships
-has many Component
-** Material(Thing)
-- This is a material of manufacture.
-- Unlike Components, Materials cannot be easily removed from the Product.
-- This does not refer to a category of Materials, but a specific instance.
-  - For example, not "a banana," but "this banana".
-*** Fields
-*** Relationships
-**** Manufacturer
-**** belongs to Transaction as Acquisition
-Transaction it was acquired in
-** MaterialCategory
-Should this even exist, or should it be subcategory "Thing/Material/..."
-*** Fields
-*** Relationships
-** Technique
-*** Fields
-*** Relationships
-**** has many CreationStep
-** Person
-Using legal definition of person - can be corporation
-*** Fields
-*** Relationships
-** Manufacturer
-*** Fields
-*** Relationships
-**** has many ThingType as TypesOfThingsMade
-**** belongs to Person as IsPerson
-** Distributor
-*** Fields
-*** Relationships
-** Camera
-** CameraConfig
-** CameraLens
-** LightBulb
+*** Camera
+*** CameraConfig
+*** CameraLens
+*** LightBulb
 Used to define a specific type of light bulb - useful for remembering stuff about photography and videography.
-** Corporation
+** Contacts
+*** Person
+Using legal definition of person - can be corporation
+**** Fields
+**** Relationships
+*** Corporation
 A special type of person that has no soul.
-** Human
+*** Human
 A special type of Person that actually is a person
-** Client
-Not a web client - just a client.
-Might be accessing the web, or might be calling in an order.
-A client is anyone that receives a bill.
-*** Relationships
-**** has one Person as IsPerson
-**** has many Bill as Bills
-**** has many Bill as WishLists
-**** has one Bill as Cart
-** Transaction
-*** Fields
-**** status
-**** date_completed
-*** Relationships
-**** has many TransactionEntry
-** TransactionEntry
-*** Fields
-**** date
-**** gives
-**** receives
-*** Relationships
-**** belongs to Person
-**** belongs to Transaction
-**** has many Parcel
-** ShopAddress
-*** Fields
+** Shop
+- Most online stores are set up more to deal with categories of things than specific things.
+  That is to say, they are not selling the exact physical object in the
+  photograph, but one just like it.
+
+- My shop will usually be selling the specific thing in the photograph.
+  - Should there be different methods:
+    - for selling specific things, like this exact marble
+    - and for selling generic things, like one of these stickers
+
+- The shop is based around Bills.
+  - The cart is a Bill, WishLists are Bills, and Bills are Bills
+
+- Calculating sales tax, shipping, etc. can be hairy.
+  - I will used fixed price shipping - one price for U.S., one price for international.
+  - I will charge 8.25% sales tax for sales within Texas.
+  - I will give free shipping for orders over $XX.
+  - The ShippingCalculators and StateSalesTaxCalculators should be extensible and/or replaceable.
+  - Shipping is taxable in some states, and not in others, so there should be a replaceable BillCalculator that implements the other calculators.
+
+They have monetary values, also, which may also be a measurement.
+  - "Manufacturer Suggested Retail Price" might be one such value
+  - "Best price found" might be another.
+
+If more of an item are added to the cart than are available, the cart quantity
+should be updated and the user should be notified when they next visit the cart
+page.
+
+*** Client
+- Not a web client - just the same thing a business would mean if they said "a client."
+- Might be accessing the web, or might be calling in an order.
+- A client is anyone that receives a bill.
+**** Relationships
+***** has one Person as IsPerson
+***** has many Bill as Bills
+***** has many Bill as WishLists
+***** has one Bill as Cart
+*** Bill(Transaction)
+**** Fields
+***** status
+cart, wishlist, bill, paid, shipped, paid and shipped, abandoned
+***** items_total
+***** shipping_total
+***** tax_total
+***** total
+***** receipt
+text file?
+image
+**** Relationships
+***** has one Client
+***** has one Address as DeliverTo
+***** has one Address as BillTo
+***** has many Item
+***** has one ShippingService
+***** has one Transaction
+*** BillItem
+**** Fields
+***** quantity
+**** Relationships
+***** ShopItem
+***** Bill
+*** Address
+**** Fields
 status (could be expired)
-*** Relationships
-**** has one Client
-** ShopItem
-*** Fields
-**** price (money)
-**** quantity available
-*** Relationships
-**** has one Thing
-** ShopParcelCarrier
-** ShopParcelService
-*** Fields
-*** Relationships
-**** belongs to ShopParcelCarrier
-** ShopShippingService
+**** Relationships
+***** has one Client
+*** ShopThing
+- Will eventually need to be able to add shipping information on these
+  - some items cost more than others to ship
+  - for now, since everything I'm selling is small, I'll just use flat-rate shipping, so no shipping info needed
+**** Fields
+***** retail price (money)
+***** sale price
+***** quantity available
+**** Relationships
+***** has one Thing
+- Could be a Product or just a Thing.
+  - anything that implements the Thing interface?
+*** ShopThingCategory
+- This is not a category to place ShopThings under, but a more generic ShopThing.
+- Used to sell items that are more or less reproducible.
+  - Not "the exact sticker in the photograph" but "one just like it".
+*** ParcelCarrier
+*** ParcelService
+**** Fields
+**** Relationships
+***** belongs to ParcelCarrier
+*** ShippingService
 - Needs to have functions for calculating shipping
   - maybe they'd be in some supporting class
   - maybe models should have more data than calculation?
 - Special requirements, like bill.total > $40?
-*** Fields
-*** Relationships
-**** ShopParcelService
-** ShopBill
-*** Fields
-**** status
-cart, wishlist, bill, paid, shipped, paid and shipped, abandoned
-**** items_total
-**** shipping_total
-**** tax_total
-**** total
-**** receipt
-text file?
-image
-*** Relationships
-**** has one ShopAddress as DeliverTo
-**** has one ShopAddress as BillTo
-**** has many ShopItem
-**** has one Person as Customer
-**** has one ShopShippingService
-**** has one Transaction
-** ShopPayment
+**** Fields
+**** Relationships
+***** ParcelService
+*** Payment
 - Not sure how to handle payments.
-- Could be Square, PayPal, cash, check, Stripe, etc.
+- Would like to have payment processors interchangeable and be able to use muliple
+  - Could be Square, PayPal, cash, check, Stripe, etc.
