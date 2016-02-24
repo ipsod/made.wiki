@@ -1,5 +1,9 @@
 Still a work in progress.  Needs more added.  Probably needs some culled, too.
 
+I'm not really sure how much of this should be in the "minimum" viable product - I want all of this functionality, but am not sure where to draw the line for what is "minimum".
+
+I have PHP code that handles a lot of this functionality already, so a lot of it will be able to be ported instead of written from scratch.
+
 * Special Functionality
 ** Images
 - Images
@@ -74,6 +78,10 @@ The inverse of Parts
 **** belongs to Lens
 **** belongs to PhotoShoot
 **** has many Light
+**** has many Thing
+Things can be in photographs
+**** has many Person
+Persons can be in photographs (but really, maybe just humans and places?)
 ** PhotoShoot
 Since many photographs are part of the same PhotoShoot, they have the same
 lighting set-up, camera set-up, etc., and instead of defining that stuff for
