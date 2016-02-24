@@ -4,7 +4,7 @@ culled, too.
 
 I'm not really sure how much of this should be in the "minimum" viable product -
 I want all of this functionality, but am not sure where to draw the line for
-what is "minimum".
+what is "minimum".  Maybe I need to cut it way back?
 
 I have PHP code that handles a lot of this functionality already, so a lot of it
 will be able to be ported instead of written from scratch. Also, many parts of
