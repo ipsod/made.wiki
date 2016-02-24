@@ -1,0 +1,278 @@
+Still a work in progress.  Needs more added.  Probably needs some culled, too.
+
+* Special Functionality
+** Images
+- Images
+** Inscription
+- A special wiki-type text field that allows other tables and rows to be referred to.
+  - For example, it might include [Thing 363][main_image], or [Thing 363][url].
+- It is unclear whether Inscriptions should have special syntax, or just use HTML.
+  - Since everything in the system has a URI, components can simply be referred to by that.
+  - No, wait, everything doesn't have a URI - maybe it should?
+    - or, at least the most commonly referred things should?
+** Folders
+- Every row in every database is associated with a Folder.
+- Folders are in a heirarchy (mptt?)
+- The database table has a folder above its rows in the Folder heirarchy.
+- Like a directory, a folder has a name and directory contents.
+- Each Folder has an Inscription, which gives it a powerful way to communicate its contents.
+- Custom filters may be defined for Folders.
+  - Custom Folders may be made with static filters.
+    - For example:
+      - one folder may contain all products (no filters)
+      - another may contain all marbles
+      - another folder might contain all products under $20.
+- Folders do not have to be associated with any database row or table at all.
+  - If a folder exists, and then a database row is later created that uses its namespace
+    - the user will be asked what to do, with the default action being a merge, and the first option being to rename the folder
+** FolderTemplate
+- Custom Templates may be provided for any Folder's subfolders.
+- Templates provide a custom way to lay out content.
+- Templates may be applied to individual folders.
+** Backlinks
+Backlinks are pulled from descriptions and stored in a database. Thus, we can
+easily find all links to Product 363. These should be filterable - for example,
+we might want to find all Tools that mention Product 363.
+** Guage
+- Guages are ways to display a single unit of data.
+  - This is more a guideline than a rule.
+- A Guage may access any data available to the folder it is embedded in.
+- Guages use the same markup as Inscriptions.
+- Guages may be embedded in FolderTemplates and Inscriptions.
+** Special fields
+** Measurement
+https://github.com/coddingtonbear/django-measurement
+** Money
+https://github.com/django-money/django-money
+* Dashboards
+- The purpose of Dashboards is to combine Guages into a meaningful set.
+- Dashboards are only conceptually different than Guages - there is no difference in implementation.
+- Dashboards may contain other Dashboards.
+- Guages may contain Dashboards, but that would be bad practice.
+  - I only mention that it's possible to reiterate that Guages and Dashboards are the same.
+* Database Rows
+** Thing
+*** Fields
+*** Relationships
+**** Things as Parts
+The inverse of Conglomerate
+**** Thing as Conglomerate
+The inverse of Parts
+** ThingCategory
+*** Fields
+*** Relationships
+**** has many Manufacturer
+** Photograph
+*** Fields
+**** lighting
+**** image
+**** title
+**** description
+*** Relationships
+**** belongs to Location
+**** belongs to Camera
+**** belongs to Lens
+**** belongs to PhotoShoot
+**** has many Light
+** PhotoShoot
+Since many photographs are part of the same PhotoShoot, they have the same
+lighting set-up, camera set-up, etc., and instead of defining that stuff for
+each photo individually, it can just be defined for the shoot.
+
+I'd like to have the ability to start a new PhotoShoot as a copy of an old one,
+since I usually don't change much between each shoot. This should actually be
+default or at least very quick to do.
+
+** ThingPhotographScale
+- Used to create photographs that are scaled to proportion
+  - used to make, for example:
+    - a gallery of things accurately proportioned to each other
+    - an image of the thing next to a quarter for scale
+*** Fields
+**** x1
+**** y1
+**** x2
+**** y2
+**** distance (Measurement field)
+*** Relationships
+**** Thing
+**** Photograph
+** Project
+*** Fields
+*** Relationships
+**** has many Task
+
+** Task
+*** Fields
+**** status
+**** datetime completed
+**** datetime due
+**** date scheduled
+**** time scheduled
+date scheduled must be set for time scheduled to be set
+**** time estimates
+- A list of time estimates - first is first, last is most recent.
+- Always refers to the total amount of time to complete the task - not just time remaining.
+**** time estimate
+The most recent time estimate.
+**** time remaining
+- calculated using most recent time estimate minus time spent
+- if it is updated, a new time estimate is made by adding it to time spent
+**** time spent
+calculated from Tasks - not stored in DB
+*** Relationships
+**** belongs to Project
+**** has many TaskWork
+** TaskWork
+*** Fields
+**** name
+**** description
+**** begin time
+**** end time
+*** Relationships
+**** belongs to Task
+** Creation(Project)
+*** Fields
+*** Relationships
+**** has many Thing as ThingCreated
+** CreationStep(Task)
+*** Fields
+*** Relationships
+**** has one Transaction
+The giving of a thing, some time, and the creative forces at my disposal
+(thought, training, intuition, etc.) to gain another thing may be thought of as
+a transaction.
+- On the opposite end of this transaction from myself is . . . ?
+- This sort of transaction is where righteous wealth should be built.
+**** has many Person as Contributors
+Maybe the person should not be related here, but just referenced through the Transaction?
+**** has many Person as Artist
+Even if a hundred people helped make a Tool album, Tool is the Artist.
+But, then, there are collaborations between bands, so there should be many Artists.
+**** has many Component
+- Components are destroyed in the process of creation.
+- Components may be either entirely destroyed or partially.
+  - For example, using some tape does not destroy the whole role, but it does take some of it.
+**** has many Material
+**** has one Technique
+**** has many Thing as Outcome
+** CreationStepWork(TaskWork)
+** Component(Thing)
+Unlike Materials, Components are easily removed from the things they become
+*** Fields
+*** Relationships
+**** IsProduct
+- Often, components are not bought but made.
+- Since a Thing may be both a Product and a Component, what is the proper way to represent this in the database?
+**** UsedInProduct
+- A Thing is not a Component unless and until it is used in a Product.
+** ComponentCategory
+Should this even exist, or should it be subcategory "Thing/Component/..."
+*** Fields
+*** Relationships
+has many Component
+** Material(Thing)
+- This is a material of manufacture.
+- Unlike Components, Materials cannot be easily removed from the Product.
+- This does not refer to a category of Materials, but a specific instance.
+  - For example, not "a banana," but "this banana".
+*** Fields
+*** Relationships
+**** Manufacturer
+**** belongs to Transaction as Acquisition
+Transaction it was acquired in
+** MaterialCategory
+Should this even exist, or should it be subcategory "Thing/Material/..."
+*** Fields
+*** Relationships
+** Technique
+*** Fields
+*** Relationships
+**** has many CreationStep
+** Person
+Using legal definition of person - can be corporation
+*** Fields
+*** Relationships
+** Manufacturer
+*** Fields
+*** Relationships
+**** has many ThingType as TypesOfThingsMade
+**** belongs to Person as IsPerson
+** Distributor
+*** Fields
+*** Relationships
+** Camera
+** CameraConfig
+** CameraLens
+** LightBulb
+Used to define a specific type of light bulb - useful for remembering stuff about photography and videography.
+** Human
+A special type of Person that actually is a person
+** Client
+Not a web client - just a client.
+Might be accessing the web, or might be calling in an order.
+A client is anyone that receives a bill.
+*** Relationships
+**** has one Person as IsPerson
+**** has many Bill
+**** has one Bill as Cart
+** Transaction
+*** Fields
+**** status
+**** date_completed
+*** Relationships
+**** has many TransactionEntry
+** TransactionEntry
+*** Fields
+**** date
+**** gives
+**** receives
+*** Relationships
+**** belongs to Person
+**** belongs to Transaction
+**** has many Parcel
+** ShopAddress
+*** Fields
+status (could be expired)
+*** Relationships
+**** has one Client
+** ShopItem
+*** Fields
+**** price (money)
+**** quantity available
+*** Relationships
+**** has one Thing
+** ShopParcelCarrier
+** ShopParcelService
+*** Fields
+*** Relationships
+**** belongs to ShopParcelCarrier
+** ShopShippingService
+- Needs to have functions for calculating shipping
+  - maybe they'd be in some supporting class
+  - maybe models should have more data than calculation?
+- Special requirements, like bill.total > $40?
+*** Fields
+*** Relationships
+**** ShopParcelService
+** ShopBill
+*** Fields
+**** status
+cart, wishlist, bill, paid, shipped, paid and shipped, abandoned
+**** items_total
+**** shipping_total
+**** tax_total
+**** total
+**** receipt
+text file?
+image
+*** Relationships
+**** has one ShopAddress as DeliverTo
+**** has one ShopAddress as BillTo
+**** has many ShopItem
+**** has one Person as Customer
+**** has one ShopShippingService
+**** has one Transaction
+** ShopPayment
+- Not sure how to handle payments.
+- Could be Square, PayPal, cash, check, Stripe, etc.
