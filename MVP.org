@@ -16,7 +16,7 @@ separated into its own group of concerns, there are little leaks between
 different sections that I don't see any way to cure. Bills are a type of
 Transaction, and Transactions are a part of a Creation, and ShopItems are
 Things, and Photographs are Images of Objects, etc.
-* Special Functionality
+* +Special Functionality+
 - This stuff may be too abstract to approach yet.
 - Might be best to just utilize HTML (org-mode export?) and some form of static-ish pages.
   - I want to have ad-hoc database access, which may be ugly.
