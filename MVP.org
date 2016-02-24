@@ -84,7 +84,7 @@ https://github.com/django-money/django-money
     - Person as AssignedTo
 - Sometimes Tasks will grow into Projects, and sometimes Projects will shrink into Tasks.
   - +It should be easy to convert a Project into a Task and vice-versa.+
-    - /Tasks and Projects are different enough that this could get complex, and should be done later./
+    /Tasks and Projects are different enough that this could get complex, and should be done later./
     - Tasks cannot have sub-projects or sub-tasks, so there should be a check when converting
 **** Fields
 ***** status
