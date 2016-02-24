@@ -17,17 +17,13 @@ different sections that I don't see any way to cure. Bills are a type of
 Transaction, and Transactions are a part of a Creation, and ShopItems are
 Things, and Photographs are Images of Objects, etc.
 * Special Functionality
-** Inscription
-- A special wiki-type text field that allows other tables and rows to be referred to.
-  - For example, it might include [Thing 363][main_image], or [Thing 363][url].
-- Basic implementation is HTML with some variables for retrieving data.
-** Backlinks
-Backlinks are pulled from Inscriptions and stored in a database. Thus, we can
-easily find all links to Product 363. These should be filterable - for example,
-we might want to find all Tools that mention Product 363.
-** Folders
-- Every row in every database is associated with a Folder.
+- This stuff may be too abstract to approach yet.
+- Might be best to just utilize HTML and some form of static-ish pages.
+  - I want to have ad-hoc database access, which may be ugly.
+    - Will generate cached pages to avoid slow load times.
+** Folder
 - Folders are in a hierarchy (mptt?)
+- Every row in every database is associated with a Folder.
 - The database table has a folder above its rows in the Folder hierarchy.
 - Like a directory, a folder has a name and directory contents.
 - Each Folder has an Inscription, which gives it a powerful way to communicate its contents (and more).
@@ -40,6 +36,15 @@ we might want to find all Tools that mention Product 363.
 - Folders do not have to be associated with any database row or table at all.
   - If a folder exists, and then a database row is later created that uses its namespace
     - the user will be asked what to do, with the default action being a merge, and the first option being to rename the folder
+** FolderCover
+- Every Folder has an FolderCover.
+- Uses a special wiki-type text field that allows other tables and rows to be referred to.
+  - For example, it might include [Thing 363][main_image], or [Thing 363][url].
+- Basic implementation is HTML with some variables for retrieving data.
+** Internal Backlinks
+Internal Backlinks are pulled from Inscriptions and stored in a database. Thus, we can
+easily find all links to Product 363. These should be filterable - for example,
+we might want to find all Tools that mention Product 363.
 ** +FolderTemplate+
 /For now, might not need to be anything beyond Django's views./
 
@@ -84,7 +89,7 @@ https://github.com/django-money/django-money
     - Person as AssignedTo
 - Sometimes Tasks will grow into Projects, and sometimes Projects will shrink into Tasks.
   - +It should be easy to convert a Project into a Task and vice-versa.+
-   
+
     /Tasks and Projects are different enough that this could get complex, and should be done later./
     - Tasks cannot have sub-projects or sub-tasks, so there should be a check when converting
 **** Fields
