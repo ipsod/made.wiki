@@ -52,7 +52,7 @@ we might want to find all Tools that mention Product 363.
 https://github.com/coddingtonbear/django-measurement
 ** Money
 https://github.com/django-money/django-money
-* Database Rows
+* Database Tables
 ** Thing
 *** Fields
 *** Relationships
