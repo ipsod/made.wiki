@@ -14,7 +14,7 @@ I have PHP code that handles a lot of this functionality already, so a lot of it
 - Folders are in a heirarchy (mptt?)
 - The database table has a folder above its rows in the Folder heirarchy.
 - Like a directory, a folder has a name and directory contents.
-- Each Folder has an Inscription, which gives it a powerful way to communicate its contents.
+- Each Folder has an Inscription, which gives it a powerful way to communicate its contents (and more).
 - Custom filters may be defined for Folders.
   - Custom Folders may be made with static filters.
     - For example:
