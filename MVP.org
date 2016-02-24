@@ -18,7 +18,7 @@ Transaction, and Transactions are a part of a Creation, and ShopItems are
 Things, and Photographs are Images of Objects, etc.
 * Special Functionality
 - This stuff may be too abstract to approach yet.
-- Might be best to just utilize HTML and some form of static-ish pages.
+- Might be best to just utilize HTML (org-mode export?) and some form of static-ish pages.
   - I want to have ad-hoc database access, which may be ugly.
     - Will generate cached pages to avoid slow load times.
 ** Folder
@@ -439,4 +439,3 @@ status (could be expired)
 - Not sure how to handle payments.
 - Would like to have payment processors interchangeable and be able to use muliple
   - Could be Square, PayPal, cash, check, Stripe, etc.
-
