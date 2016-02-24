@@ -63,12 +63,12 @@ https://github.com/coddingtonbear/django-measurement
 https://github.com/django-money/django-money
 * Database Tables
 ** Projects
-*** Project
+*** Project   __TABLE__
 **** Fields
 **** Relationships
 ***** has many Task
 
-*** Task
+*** Task   __TABLE__
 **** Fields
 ***** status
 ***** datetime completed
@@ -89,7 +89,7 @@ calculated from TaskWork - not stored in this table
 **** Relationships
 ***** belongs to Project
 ***** has many TaskWork
-*** TaskWork
+*** TaskWork   __TABLE__
 **** Fields
 ***** name
 ***** description
@@ -98,7 +98,7 @@ calculated from TaskWork - not stored in this table
 **** Relationships
 ***** belongs to Task
 ** Things
-*** Thing
+*** Thing   __TABLE__
 - Things are actual objects in the physical world.
 - They have measurements, like height, width, diameter, etc.
   - Spinning tops have a "spin time," which is a measurement of the duration they can spin.
@@ -114,11 +114,11 @@ calculated from TaskWork - not stored in this table
 ***** has one Thing as Conglomerate
 - If this Thing is a bolt in a larger machine
   - then this Thing is a Part and the machine is the Conglomerate.
-*** ThingCategory
+*** ThingCategory   __TABLE__
 **** Fields
 **** Relationships
 ***** has many Manufacturer
-*** Material(Thing)
+*** Material(Thing)   __TABLE__
 - This is a material of manufacture.
 - Unlike Components, Materials cannot be easily removed from the Product.
 - This does not refer to a category of Materials, but a specific instance.
@@ -128,11 +128,11 @@ calculated from TaskWork - not stored in this table
 ***** Manufacturer
 ***** belongs to Transaction as Acquisition
 Transaction it was acquired in
-*** MaterialCategory
+*** MaterialCategory   __TABLE__
 Should this even exist, or should it be subcategory "Thing/Material/..."
 **** Fields
 **** Relationships
-*** Component(Thing)
+*** Component(Thing)   __TABLE__
 Unlike Materials, Components are easily removed from the things they become
 **** Fields
 **** Relationships
@@ -141,18 +141,18 @@ Unlike Materials, Components are easily removed from the things they become
 - Since a Thing may be both a Product and a Component, what is the proper way to represent this in the database?
 ***** UsedInProduct
 - A Thing is not a Component unless and until it is used in a Product.
-*** ComponentCategory
+*** ComponentCategory   __TABLE__
 Should this even exist, or should it be subcategory "Thing/Component/..."
 **** Fields
 **** Relationships
 has many Component
 ** Creation
 Creation is an inter-mixing of actions and the things they produce - of Projects and Products.
-*** Creation(Project)
+*** Creation(Project)   __TABLE__
 **** Fields
 **** Relationships
 ***** has many Thing as ThingCreated
-*** CreationStep(Task)
+*** CreationStep(Task)   __TABLE__
 **** Fields
 **** Relationships
 ***** has one Transaction
@@ -173,21 +173,21 @@ But, then, there are collaborations between bands, so there should be many Artis
 ***** has many Material
 ***** has one Technique
 ***** has many Thing as Outcome
-*** CreationStepWork(TaskWork)
-*** Technique
+*** CreationStepWork(TaskWork)   __TABLE__
+*** Technique   __TABLE__
 **** Fields
 **** Relationships
 ***** has many CreationStep
-*** Product(Thing)
-*** Manufacturer
+*** Product(Thing)   __TABLE__
+*** Manufacturer   __TABLE__
 **** Fields
 **** Relationships
 ***** has many ThingType as TypesOfThingsMade
 ***** belongs to Person as IsPerson
-*** Distributor
+*** Distributor   __TABLE__
 **** Fields
 **** Relationships
-*** Transaction
+*** Transaction   __TABLE__
 - Transactions are very generalized in this system.
 - The process of making a sale is a transaction of goods for money.
   - The two parties of this transaction are easy to define.
@@ -198,7 +198,7 @@ But, then, there are collaborations between bands, so there should be many Artis
 ***** date_completed
 **** Relationships
 ***** has many TransactionEntry
-*** TransactionEntry
+*** TransactionEntry   __TABLE__
 **** Fields
 ***** date
 ***** gives
@@ -219,7 +219,7 @@ I'm not sure that I'll have to do anything special with images - they may be han
     - a line on that photo that defines two points in the photograph
     - and a measurement that gives the distance between those two points
   - information about the lighting set-up, photography equipment (and its settings), etc. used in capturing the photo
-*** Photograph
+*** Photograph   __TABLE__
 **** Fields
 ***** lighting
 ***** image
@@ -235,7 +235,7 @@ I'm not sure that I'll have to do anything special with images - they may be han
 Things can be in photographs
 ***** has many Person
 Persons can be in photographs (but really, maybe just humans and places?)
-*** ThingPhotographScale
+*** ThingPhotographScale   __TABLE__
 - Used to create photographs that are scaled to proportion
   - used to make, for example:
     - a gallery of things accurately proportioned to each other
@@ -249,7 +249,7 @@ Persons can be in photographs (but really, maybe just humans and places?)
 **** Relationships
 ***** Thing
 ***** Photograph
-*** PhotoShoot
+*** PhotoShoot   __TABLE__
 Since many photographs are part of the same PhotoShoot, they have the same
 lighting set-up, camera set-up, etc., and instead of defining that stuff for
 each photo individually, it can just be defined for the shoot.
@@ -258,19 +258,19 @@ I'd like to have the ability to start a new PhotoShoot as a copy of an old one,
 since I usually don't change much between each shoot. This should actually be
 default or at least very quick to do.
 
-*** Camera
-*** CameraConfig
-*** CameraLens
-*** LightBulb
+*** Camera   __TABLE__
+*** CameraConfig   __TABLE__
+*** CameraLens   __TABLE__
+*** LightBulb   __TABLE__
 Used to define a specific type of light bulb - useful for remembering stuff about photography and videography.
 ** Contacts
-*** Person
+*** Person   __TABLE__
 Using legal definition of person - can be corporation
 **** Fields
 **** Relationships
-*** Corporation
+*** Corporation   __TABLE__
 A special type of person that has no soul.
-*** Human
+*** Human   __TABLE__
 A special type of Person that actually is a person
 ** Shop
 - Most online stores are set up more to deal with categories of things than specific things.
@@ -307,7 +307,7 @@ If the Client tries to add to Cart more of an item than are available, then no
 items should be added to the cart, and the user should be notified immediately
 by ajax.
 
-*** Client
+*** Client   __TABLE__
 - Not a web client - just the same thing a business would mean if they said "a client."
 - Might be accessing the web, or might be calling in an order.
 - A client is anyone that receives a bill.
@@ -316,7 +316,7 @@ by ajax.
 ***** has many Bill as Bills
 ***** has many Bill as WishLists
 ***** has one Bill as Cart
-*** Bill(Transaction)
+*** Bill(Transaction)   __TABLE__
 **** Fields
 ***** status
 cart, wishlist, bill, paid, shipped, paid and shipped, abandoned
@@ -334,18 +334,18 @@ image
 ***** has many Item
 ***** has one ShippingService
 ***** has one Transaction
-*** BillItem
+*** BillItem   __TABLE__
 **** Fields
 ***** quantity
 **** Relationships
 ***** has one ShopItem
 ***** has one Bill as Cart
-*** Address
+*** Address   __TABLE__
 **** Fields
 status (could be expired)
 **** Relationships
 ***** has one Client
-*** ShopThing
+*** ShopThing   __TABLE__
 - This is an item in the store.
   - just a price and a relationship to a Thing
 - Will eventually need to be able to add shipping information on these
@@ -359,16 +359,16 @@ status (could be expired)
 ***** has one Thing
 - Could be a Product or just a Thing.
   - anything that implements the Thing interface?
-*** ShopThingCategory
+*** ShopThingCategory   __TABLE__
 - This is not a category to place ShopThings under, but a more generic ShopThing.
 - Used to sell items that are more or less reproducible.
   - Not "the exact sticker in the photograph" but "one just like it".
-*** ParcelCarrier
-*** ParcelService
+*** ParcelCarrier   __TABLE__
+*** ParcelService   __TABLE__
 **** Fields
 **** Relationships
 ***** belongs to ParcelCarrier
-*** ShippingService
+*** ShippingService   __TABLE__
 - Needs to have functions for calculating shipping
   - maybe they'd be in some supporting class
   - maybe models should have more data than calculation?
@@ -376,7 +376,7 @@ status (could be expired)
 **** Fields
 **** Relationships
 ***** ParcelService
-*** Payment
+*** Payment   __TABLE__
 - Not sure how to handle payments.
 - Would like to have payment processors interchangeable and be able to use muliple
   - Could be Square, PayPal, cash, check, Stripe, etc.
