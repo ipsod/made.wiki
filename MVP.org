@@ -1,12 +1,21 @@
 * Introduction
-This is still a work in progress.  It needs more added, and probably needs some culled, too.
+This is still a work in progress. It needs more added, and probably needs some
+culled, too.
 
-I'm not really sure how much of this should be in the "minimum" viable product - I want all of this functionality, but am not sure where to draw the line for what is "minimum".
+I'm not really sure how much of this should be in the "minimum" viable product -
+I want all of this functionality, but am not sure where to draw the line for
+what is "minimum".
 
-I have PHP code that handles a lot of this functionality already, so a lot of it will be able to be ported instead of written from scratch.  Also, many parts of this functionality has already been through one or more iterations, since I've built the same functionality in other languages and frameworks.
+I have PHP code that handles a lot of this functionality already, so a lot of it
+will be able to be ported instead of written from scratch. Also, many parts of
+this functionality has already been through one or more iterations, since I've
+built the same functionality in other languages and frameworks.
 
-One problem I'm having in particular is that, while everything is kind of separated into its own group of concerns, there are little leaks between different sections that I don't see any way to cure.  Bills are a type of Transaction, and Transactions are a part of a Creation, and ShopItems are Things, and Photographs are Images of Objects, etc.
-
+One problem I'm having in particular is that, while everything is kind of
+separated into its own group of concerns, there are little leaks between
+different sections that I don't see any way to cure. Bills are a type of
+Transaction, and Transactions are a part of a Creation, and ShopItems are
+Things, and Photographs are Images of Objects, etc.
 * Special Functionality
 ** Inscription
 - A special wiki-type text field that allows other tables and rows to be referred to.
@@ -281,7 +290,10 @@ A special type of Person that actually is a person
   - I will charge 8.25% sales tax for sales within Texas.
   - I will give free shipping for orders over $XX.
   - The ShippingCalculators and StateSalesTaxCalculators should be extensible and/or replaceable.
+    - Every ShippingCalculator that is valid for the Cart will be shown as an option for shipping.
   - Shipping is taxable in some states, and not in others, so there should be a replaceable BillCalculator that implements the other calculators.
+  - The cart page should have a place to enter zip code to calculate tax and shipping
+    - there should be only this one step between a Client and their Total
 
 They have monetary values, also, which may also be a measurement.
   - "Manufacturer Suggested Retail Price" might be one such value
