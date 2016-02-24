@@ -284,9 +284,13 @@ They have monetary values, also, which may also be a measurement.
   - "Manufacturer Suggested Retail Price" might be one such value
   - "Best price found" might be another.
 
-If more of an item are added to the cart than are available, the cart quantity
-should be updated and the user should be notified when they next visit the cart
-page.
+If an item sells while it is in the cart, so that the quantity in the cart are
+no longer available, then the cart quantity should be updated and the user
+should be notified when they next visit the cart page.
+
+If the Client tries to add to Cart more of an item than are available, then no
+items should be added to the cart, and the user should be notified immediately
+by ajax.
 
 *** Client
 - Not a web client - just the same thing a business would mean if they said "a client."
@@ -319,14 +323,16 @@ image
 **** Fields
 ***** quantity
 **** Relationships
-***** ShopItem
-***** Bill
+***** has one ShopItem
+***** has one Bill as Cart
 *** Address
 **** Fields
 status (could be expired)
 **** Relationships
 ***** has one Client
 *** ShopThing
+- This is an item in the store.
+  - just a price and a relationship to a Thing
 - Will eventually need to be able to add shipping information on these
   - some items cost more than others to ship
   - for now, since everything I'm selling is small, I'll just use flat-rate shipping, so no shipping info needed
