@@ -86,8 +86,9 @@ vertically so that they seem to be sitting on a shelf.
 
 *Viewing an individual product's page*
 
-A product should have two galleries of images - a showcase gallery to show the
-finished product, and a creation gallery.
+A product's page should have two galleries of images - a showcase gallery to
+show the finished product (associated to the product itself), and a creation
+gallery (associated to the product's creation).
 
 A product should have a video. The video should be embedded through Youtube. The
 site does not have to upload the video currently - I can just provide it a video
