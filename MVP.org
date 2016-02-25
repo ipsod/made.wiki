@@ -1,5 +1,6 @@
 * MVP
 ** Products
+
 All Products
 - have an sku
 - have a style
@@ -13,41 +14,209 @@ All Products
   - it would be nice if measurements could be converted to metric for international users
 - have a category
   - spinning tops, marbles, pendants, etc.
-- have images with thumbnails
-  - entering or updating a product should automatically refresh its thumbnails
-** Creation
-- A creation has many steps
-  - A step may have many techniques, many tools, many materials, many components, and many products.
-  - A step has a begin time and an end time.
-- A video has a map of how each second in the video correlates to the time GMT when it was shot, so that creation steps can be found in the video.
-- A GMT time will be recorded for the birth of a product.  This may help give context inside creations that have multiple products.
-- Sometimes I make components and materials.  Things I make are Products. So, a Product may be a component or a material.
-- Other times I buy components and materials.
-  - To keep from having to manage two tables for components and two tables for materials, perhaps they should be products of the step "purchase 3 lbs Effetre 006 glass"?
-- In terms of data, there's no huge difference between components and materials.
-  - A material is something that would be the same if you melted it in a bowl, stirred it up, and then restored it to its original shape.
-  - A component is not.
-- A creation has many products (usually just one, but not always).
-- All components have a manufacturer and a distributor, both of which are just "contacts".
-  - If I made the component or material, then I am both manufacturer and distributor.
-- Almost anything should allow notes.  It should be easy to take notes about components, materials, a creation, a step, a product, etc.
-- Every step should have at least one screenshot image for anyone not watching the video (probably most people, most of the time).
-  - More than one screenshot may be chosen to show a step, but one should be the primary one.
-- There needs to be some level of abstraction about products - perhaps just categories.
-  - For example, Effetre 006 is usually a good glass, but sometimes I get a bad batch, so I need a way to talk about Effetre 006 in general, and this particular rod of glass that I'm using right now.
-  - Effetre 006 can be a category.
-    - This particular category would have a manufacturer - Effetre.
-    - Its parent category - 104 COE glass - might have multiple manufacturers, or might just pull manufacturers from its children.
-- I currently plan to do the data entry for Creations on my personal computer, so I'd like to have a way to upload all of this data using json or something.
+- have an active listing
+  - ebay #3743743273
+  - shopify https://shop.dusty.glass/green-glow-marble
 
-** Selling
+** Galleries
+
+Galleries are lists of products.
+
+A gallery will have some sort of a filter function to gather products for it. A
+simple example would be a gallery of all marbles. Another would be a gallery of
+all marbles for sale for under $10 each, and another would be a gallery of all
+marbles made using Effetre 006 (a specific type of glass, which, in the
+database, will not be related to the product, but to its creation).
+
+At first, it will be enough to have two galleries for each category - items with
+listings (items for sale), and all items.
+
+** Product Images
+
+*Store Originals*
+
+Images will be uploaded to the server as ~jpg~'s. The original ~jpg~ will be saved
+unmodified, but never shown to end users - only the owner.
+
+
+*FTP and SSH Friendly*
+
+The originals should be stored in a way that makes sense and does not modify
+them in any way (even their names), for users that wish to sync images using FTP
+or SSH instead of an upload form. Thumbnails should be checked (and generated if
+needed) any time a product is loaded, but it shouldn't be too often if page
+caching is used properly.
+
+
+*Sortable Images*
+
+The images should be sortable so that the user can choose their order in lists.
+
+
+*Main Image*
+
+A product should have one main image that is used to show in lists of other
+products.
+
+
+*Image Customization*
+
+The user should be able to apply customizations to the raw images. One example
+would be cropping an image and adjusting its brightness. These customizations
+should be stored in the database, and applied to the image (without changing the
+original) before generating thumbnails.
+
+This may seem superfluous, but important functionality will be built with it.
+
+Maybe this is an ugly way to do it:
+
+crop_image = True
+cropx1 = 0
+cropy1 = 0
+cropx2 = 500
+cropy2 = 500
+
+brightness = -12
+highlights = -7
+
+
+*White Background*
+
+Most photographs will be taken on a white background. There will be an option to
+automatically adjust the image's brightness (or highlights?) so that its edges
+are truly white (~#FFF~). The white backgrounds will blend in to the page's
+white background.  This setting should be on a per-image basis.
+
+
+*Proportionally Scaled Thumbnails* (only used on pages that list many products)
+
+On pages that list many products (like the "marble category" view), the
+thumbnails will be sized to scale, with X pixels corresponding to Y inches, so
+that a product that is twice as large as another will appear so in the listings.
+
+To enter the information needed to scale images, the user will click two points
+in the image, for example two poles of a marble, and then enter the distance
+between those two points. That distance will usually have already been entered
+by the user when entering product measurements, so it may be useful to let the
+user select from product measurements. The program will calculate the distance
+between those two points and divide it by the measurement (in inches) to know
+how many pixels-per-inch are in the photograph, and then will use that to figure
+out by what percentage to reduce the image in order to reach the gallery's
+target pixels-per-inch. The information entered by the user (not only its
+outcome) should be stored in the database, so that when the user goes to edit
+the information again, he will be shown what he last entered.
+
+Since some products might not work well with their gallery's scales, there
+should be a max_x and max_y limit for image size. Since some products might not
+have scaling information entered, galleries should be a default thumbnail size.
+
+Since some galleries will have objects of vastly different sizes (for example,
+goblets will be much taller than marbles), ~Galleries~ should have a
+~pixels-per-inch~ setting.
+
+On pages that show a single product, thumbnails will be scaled in a more
+standard fashion, using max_x and max_y, so that every image ends up being 300px
+wide (or whatever).
+
+** Product Categories
+
+There needs to be some level of abstraction about products - perhaps just categories.
+
+
+*Categories are hierarchical*
+
+- Phones are types of communication devices.
+- Samsung Galaxy is a type of phone.
+- Samsung Galaxy S3 is a type of Samsung Galaxy.
+- This S3 in my hand is not a category of object, but an actual object.
+
+
+*Categories can have manufacturers*
+
+- Samsung is a manufacturer.
+- Samsung would be one manufacturer of communication devices.
+- Samsung would be the only manufacturer of Samsung Galaxy phones.
+-
+
+** Creation
+
+There are two primary data sets that will be used when entering information
+about a product's creation. The first bit of information is the video. The
+second will be a list of all of the keypresses (or maybe tablet-taps) a user
+entered during a product's creation. Each keypress will have the time at which
+it was pressed, so it can be associated to a specific time in the video.
+
+Before the user enters data, screenshots will be extracted from every second of
+the video, and thumbnails will be made of the screenshots. These will be used to
+assist the user in editing the video. Since there will be so many of these, they
+should be pre-processed to prevent delays on page loads.
+
+The page for entering creation steps will be a huge list of screenshots.
+~CreationSteps~ ~begin_time~ and ~end_time~ will be denoted by some sort of
+graphics between the thumbnails. Clicking on a thumbnail should enlarge it.
+Clicking a ~CreationStep~ should show a pop-up page to edit it. There should be
+some section of a thumbnail, also, that when clicked shows the ~CreationStep~
+modal. There should be an easy way to change the duration between screenshots,
+so that "zooming in" on the page makes it go from showing 1 screenshot per 10
+seconds to 1 screenshot per 1 second.
+
+Since all of this is so media-intensive, it might be best if it is done on the
+user's PC instead of the server.
+
+
+*Entering ~start_time~ and ~end_time~ for CreationSteps*
+
+Using the times from each keypress, the program will grab screenshots from
+around the time when keys were pressed. It will present these screenshots to the
+user, and the user can clarify exactly when the ~CreationStep~ starts, in case
+they hit the button too early or too late. The user will also be taken to the
+point before the next ~CreationStep~ starts, to clarify where the end of this
+~CreationStep~ is.
+
+
+*Creating a new CreationStep*
+
+While most ~CreationSteps~ will be initially created by a keypress during
+creation, sometimes the user will forget to hit a key when a new technique is
+started. So, there should be a way to insert a new ~CreationStep~ after the fact.
+
+
+*Marking footage as junk*
+
+In some videos, there will be significant periods of "junk" film, where nothing
+is happening. This junk footage should be associated with a special
+~CreationStep~ - "yak shaving" or whatever.
+
+
+*Entering other information about CreationSteps*
+
+Next, the user will enter the rest of information about the information about
+~CreationStep~ using the screenshots.
+
+- A ~Creation~ has many ~CreationSteps~
+  - A ~CreationSteps~ may have many ~Techniques~, many ~Tools~, many ~Materials~, many ~Components~, and many ~Products~.
+  - A ~CreationSteps~ has a ~begin_time~ and an ~end_time~ (GMT, timestamp, whatever).
+- A product will have a ~birth_time~.  This may help give context inside creations that have multiple products.
+- Sometimes I make the ~Components~ and ~Materials~.  Things I make are ~Products~. So, a ~Product~ may be a ~Component~ or a ~Material~.
+- Other times I buy ~Components~ and ~Materials~.
+  - To keep from having to manage two tables for ~Components~ and two tables for ~Materials~, perhaps they should be products of the ~Creation~ called "purchase glass from Frantz"?
+- In terms of data, there's no huge difference between ~Components~ and ~Materials~.
+  - A ~Material~ is something that would be the same if you melted it in a bowl, stirred it up, and then restored it to its original shape.
+  - A ~Component~ is not.
+- A ~Creation~ has many ~Products~ (usually just one, but not always).
+- All ~Components~ have a ~Manufacturer~ and a ~Distributor~, both of which are just ~Contacts~.
+  - If I made the ~Component~ or ~Material~, then I am both ~Manufacturer~ and ~Distributor~.
+- Almost anything should allow ~Notes~.  It should be easy to take ~Notes~ about ~Components~, ~Materials~, a ~Creation~, a ~Step~, a ~Product~, etc.
+- Every ~CreationStep~ should have at least one screenshot image for anyone not watching the video (probably most people, most of the time).
+  - More than one screenshot may be chosen to show a step, but one should be the primary one.
+
+** Selling Products
 I would like to eventually build or integrate a shopping cart.
 
 For now, I'd like to be able to export to Shopify, Ebay, and (maybe) Etsy. I
 would prefer for the server to access their API's, but exporting and uploading
 CSV's would be fine. Etsy does not allow CSV uploads, so it would have to use
 the API.
-
 ** Product Administration
 I'd like to have an administration list of products that is much like the gallery
 listing, except that the photos link to administration pages, and the photos
@@ -61,7 +230,17 @@ then clicking "list ebay auctions") allows a user to list multiple ebay auctions
 are submitted to ebay, the auction id's are recorded for each product, and if
 any errors are encountered they are displayed.
 
-*Viewing an individual product's page
+** Videos
+Videos will probably be put together on my computer.
+** Public Views
+*Viewing Lists of products*
+
+
+To be clear, nothing but the photograph (and maybe a price) will be shown. There
+will be no grids, no product names, etc. The products have their bottoms aligned
+vertically so that they seem to be sitting on a shelf.
+
+*Viewing an individual product's page*
 
 A product's page should have two galleries of images - a showcase gallery to
 show the finished product (associated to the product itself), and a creation
