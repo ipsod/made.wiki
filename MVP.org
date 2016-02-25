@@ -14,19 +14,19 @@ All Products
 - have a category
   - spinning tops, marbles, pendants, etc.
 - have images with thumbnails
-  - images should have thumbnails
-    - some thumbnails are scaled to a max_x and max_y, for view on the product's own page (instead of the page that has a list of many products)
-    - some thumbnails (the main images used in group listings) should be scaled proportionally
-      - a marble that is twice as big in real life should show twice as big in list of marbles
-      - to scale an image proportionally, user clicks on each tip of a spinning top (or each pole of a marble) to get 2 points that make a line segment
-        - that line is diameter for marbles, or height for spinning tops
-        - might be better if measurement is selectable?
-        - might be best if measurement is auto-filled from diameter or height, and modifiable by user
-          - ie. not referenced from other table, but stored along with xy coords of 2 points of line
-          - proportionally scaled thumbnails should still have max_x and max_y constraints.
-      - the user should also be asked to click the bottom of the product, where it meets the floor, so that the display page can align all products vertically
-    - images will usually be transferred by ftp
-      - entering or updating a product should automatically refresh its thumbnails
+  - some thumbnails are scaled to a max_x and max_y, for view on the product's own page (instead of the page that has a list of many products)
+  - some thumbnails (the main images used in group listings) should be scaled proportionally
+    - a marble that is twice as big in real life should show twice as big in list of marbles
+    - to scale an image proportionally, user clicks on each tip of a spinning top (or each pole of a marble) to get 2 points that make a line segment
+      - that line is diameter for marbles, or height for spinning tops
+      - might be better if measurement is selectable?
+      - might be best if measurement is auto-filled from diameter or height, and modifiable by user
+        - ie. not referenced from other table, but stored along with xy coords of 2 points of line
+        - proportionally scaled thumbnails should still have max_x and max_y constraints.
+    - the user should also be asked to click the bottom of the product, where it meets the floor, so that the display page can align all products vertically
+  - images will usually be delivered by ftp/ssh/whatever right into the folder they belong in - not through a web form
+    - I would like to have a web form for other users, but I don't want to use it myself
+  - entering or updating a product should automatically refresh its thumbnails
 ** Creation
 - A creation has many steps
   - A step may have many techniques, many tools, many materials, many components, and many products.
@@ -104,4 +104,3 @@ videos of it being used.
 The information about the creation will not only be used to make this list for
 the videos. It will also be used to make a text-based description of the steps with
 images.
-
