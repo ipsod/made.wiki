@@ -43,14 +43,6 @@ All Products
 - All components have a manufacturer and a distributor, both of which are just "contacts".
   - If I made the component or material, then I am both manufacturer and distributor.
 - Almost anything should allow notes.  It should be easy to take notes about components, materials, a creation, a step, a product, etc.
-- A raw, unedited video recording starts at an exact time, and this can be used to calculate the exact time (GMT) at any point in the video.
-- Screenshots should be extracted from every second of the video before a Creation is ready for data entry by the user.
-  - These screenshots may be deleted later.
-- Almost videos will contain some junk footage.
-  - Junk footage is usually easy to visually identify because there are no hands in it.
-  - A (long) list of screenshots (5 seconds apart?) from the video help the user pick out and mark junk footage for deletion.
-    - The list of screenshots might be more useful if the user can adjust the period between screenshots on the fly.
-  - There should be some sort of record kept so that, in spite of removing junk steps, real time can still be matched to video time.
 - Every step should have at least one screenshot image for anyone not watching the video (probably most people, most of the time).
   - More than one screenshot may be chosen to show a step, but one should be the primary one.
 - There needs to be some level of abstraction about products - perhaps just categories.
@@ -110,3 +102,5 @@ videos of it being used.
 The information about the creation will not only be used to make this list for
 the videos. It will also be used to make a text-based description of the steps with
 images.
+
+
