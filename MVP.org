@@ -1,4 +1,4 @@
-* Version 3
+* MVP
 ** Products
 All Products
 - have an sku
@@ -75,6 +75,7 @@ any errors are encountered they are displayed.
 
 ** Public Views
 *Viewing Lists of products*
+
 The photographs will be sized to scale, with X pixels corresponding to Y inches,
 so that a product that is twice as large as another will appear so in the
 listings.
@@ -84,6 +85,7 @@ will be no grids, no product names, etc. The products have their bottoms aligned
 vertically so that they seem to be sitting on a shelf.
 
 *Viewing an individual product's page*
+
 A product should have two galleries of images - a showcase gallery to show the
 finished product, and a creation gallery.
 
@@ -102,5 +104,4 @@ videos of it being used.
 The information about the creation will not only be used to make this list for
 the videos. It will also be used to make a text-based description of the steps with
 images.
-
 
