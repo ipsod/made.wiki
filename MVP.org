@@ -74,6 +74,7 @@ just define the things and let the ~ThingCategory~ deal with it?
 - date
 
 ** +Attribute Specifications+
+
 *Categories have AttributeValueSpecifications*
 
 - ~Attributes~ can be optional or required for a ~ThingCategory~.
@@ -92,8 +93,9 @@ all marbles for sale for under $10 each, and another would be a ~Gallery~ of all
 marbles made using Effetre 006 (a specific type of glass, which, in the
 database, will not be related to the ~Thing~, but to its ~Creation~).
 
-At first, it will be enough to have two ~Galleries~ for each ~Category~ - ~Things~ with
-active sales listings, and all ~Things~.
+At first, it will be enough to have two ~Galleries~ for each ~Category~
+- ~Things~ with active sales listings
+- and all ~Things~.
 
 ** Thing Images
 
