@@ -65,7 +65,7 @@ just define the things and let the ~ThingCategory~ deal with it?
 
 *Things have AttributeValues*
 
-  36mm is an ~AttributeValue~.
+  - 36mm is an ~AttributeValue~.
 
 *** +Different types of Attributes+
 - select (lets users pick from predefined list)
@@ -305,3 +305,5 @@ videos of it being used.
 The information about the creation will not only be used to make this list for
 the videos. It will also be used to make a text-based description of the steps with
 images.
+
+
